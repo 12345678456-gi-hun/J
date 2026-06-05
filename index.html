@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRIS AI v1.2.4</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #050505;
+      color: #00ffcc;
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .header {
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #00ffcc;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold;
+      background: #0a0a0a;
+      box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+    }
+    .chat-container {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .msg {
+      padding: 12px 15px;
+      border-radius: 8px;
+      max-width: 85%;
+      word-wrap: break-word;
+      line-height: 1.4;
+    }
+    .user-msg {
+      align-self: flex-end;
+      background-color: #00ffcc;
+      color: #050505;
+      font-weight: bold;
+    }
+    .ai-msg {
+      align-self: flex-start;
+      background-color: transparent;
+      border: 1px solid #00ffcc;
+      box-shadow: inset 0 0 5px rgba(0, 255, 204, 0.2);
+    }
+    .input-box {
+      display: flex;
+      padding: 15px;
+      background: #0a0a0a;
+      border-top: 1px solid #00ffcc;
+    }
+    input {
+      flex: 1;
+      padding: 12px;
+      background: #050505;
+      border: 1px solid #00ffcc;
+      color: #00ffcc;
+      outline: none;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+    input::placeholder { color: #005544; }
+    button {
+      padding: 12px 20px;
+      margin-left: 10px;
+      background: #00ffcc;
+      color: #050505;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      font-family: inherit;
+      border-radius: 4px;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+    button:active { transform: scale(0.95); }
+    .typing { font-style: italic; opacity: 0.7; }
+  </style>
+</head>
+<body>
+
+  <div class="header">⚡ IRIS AI v1.2.4 // System Online</div>
+  
+  <div class="chat-container" id="chat">
+    <div class="msg ai-msg">Initializing core modules... I am ready. How can I assist you?</div>
+  </div>
+
+  <div class="input-box">
+    <input type="text" id="userInput" placeholder="Enter command..." onkeypress="handleEnter(event)">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    const chatContainer = document.getElementById('chat');
+    const userInput = document.getElementById('userInput');
+
+    function handleEnter(e) {
+      if (e.key === 'Enter') sendMessage();
+    }
+
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      // User ka message dikhao
+      addMessage(text, 'user-msg');
+      userInput.value = '';
+
+      // AI ka typing effect show karo
+      const typingId = 'typing-' + Date.now();
+      addMessage("Processing...", 'ai-msg typing', typingId);
+
+      // Yahan par actual API call aayegi (e.g. Google Gemini)
+      // Abhi ke liye ek fake automated response delay ke sath lagaya hai
+      setTimeout(() => {
+        document.getElementById(typingId).remove();
+        
+        const aiResponse = "Command received: '" + text + "'. This is an automated response. Connect my brain (API Key) to make me fully functional.";
+        addMessage(aiResponse, 'ai-msg');
+      }, 1500);
+    }
+
+    function addMessage(text, className, id = '') {
+      const div = document.createElement('div');
+      div.className = 'msg ' + className;
+      if (id) div.id = id;
+      div.textContent = text;
+      chatContainer.appendChild(div);
+      chatContainer.scrollTop = chatContainer.scrollHeight; // Auto-scroll automation
+    }
+  </script>
+
+</body>
+</html>
+
