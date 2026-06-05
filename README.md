@@ -20,4 +20,6 @@ Follow these steps to deploy IRIS AI directly from your phone:
 1. **Initialize Git:**
 ```bash
    git init
+   git add .
+   git commit -m "Initial commit: IRIS AI Setup"
 
